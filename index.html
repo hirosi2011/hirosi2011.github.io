@@ -1,14 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="文字の大きさ、余白、グリッドを試すHTML・CSSの実験場。">
+  <title>こんにちは、世界！ | HTML &amp; CSS LAB</title>
+  <style>
+    :root {
+      --paper: #fff;
+      --ink: #1a1a1a;
+      --secondary: #4d4d4d;
+      --rule: #d9d9d9;
+      --accent: #c90000;
+      --gutter: clamp(1.25rem, 6vw, 6rem);
+      color-scheme: light;
+      color: var(--ink);
+      background: var(--paper);
+      font: 100% / 1.6 "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .sheet {
+      max-inline-size: 96rem;
+      min-block-size: 100svh;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0 clamp(.5rem, 1.6vw, 1.75rem);
+    }
+    .masthead {
+      align-items: baseline;
+      padding-block-end: .9rem;
+      border-block-end: 1px solid var(--rule);
+    }
+    .name, .issue, .signature {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+    .name { grid-column: 1 / span 8; }
+    .issue { grid-column: 9 / -1; text-align: end; font-variant-numeric: tabular-nums; }
+    main { flex: 1; align-content: center; padding-block: clamp(4rem, 10vw, 10rem); }
+    h1 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: clamp(2rem, 9vw, 8.5rem);
+      line-height: 1.08;
+      letter-spacing: -.07em;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    h1 span { display: block; }
+    .accent {
+      grid-column: 1 / span 2;
+      block-size: .45rem;
+      margin-block: clamp(1.5rem, 3vw, 3rem) 1rem;
+      background: var(--accent);
+    }
+    .note {
+      grid-column: 1 / span 7;
+      max-inline-size: 32rem;
+      margin: 0;
+      color: var(--secondary);
+    }
+    footer { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; }
+    .signature { grid-column: 1 / -1; color: var(--secondary); }
+    @media (max-width: 42rem) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .name { grid-column: 1 / span 3; }
+      .issue { grid-column: 4 / -1; }
+      .accent { grid-column: 1 / span 1; }
+      .note { grid-column: 1 / -1; }
+    }
+    @media (forced-colors: active) {
+      .accent { background: none; border-block-start: .45rem solid CanvasText; }
+    }
+  </style>
 </head>
-
 <body>
-  <h1>こんにちは、世界！</h1>
+  <div class="sheet">
+    <header class="grid masthead">
+      <p class="name" lang="en">HTML &amp; CSS LAB</p>
+      <p class="issue">01</p>
+    </header>
+    <main class="grid">
+      <h1><span>こんにちは、</span><span>世界！</span></h1>
+      <div class="accent" aria-hidden="true"></div>
+      <p class="note">文字の大きさ、余白、グリッド。トップページそのものが、HTMLとCSSの実験場です。</p>
+    </main>
+    <footer class="grid">
+      <p class="signature">hirosi2011</p>
+    </footer>
+  </div>
 </body>
-
 </html>
