@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f3e8;
+  --ink: #201d1a;
+  --muted: #51493f;
+  --red: #cf2d24;
+  --blue: #2445b8;
+  --yellow: #f4c42e;
+  --grid: #d4c9b7;
+  --focus: #2445b8;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.6 "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.sheet {
+  max-inline-size: 90rem;
+  min-block-size: 100svh;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 5vw, 5rem) 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.masthead, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.masthead { border-block-end: .1875rem solid currentColor; padding-block-end: .75rem; }
+.masthead p, footer p { margin: 0; font-weight: 750; letter-spacing: .08em; }
+.masthead p + p, footer p { font-variant-numeric: tabular-nums; color: var(--muted); }
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 5rem);
+}
+.series { margin: 0 0 1.25rem; font-weight: 750; color: var(--muted); }
+h1 {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(2rem, 6.5vw, 6.75rem);
+  line-height: 1.14;
+  letter-spacing: -.07em;
+  overflow-wrap: anywhere;
+}
+h1 span { display: block; }
+.description { max-inline-size: 28rem; margin: 1.5rem 0 0; color: var(--muted); }
+.composition { width: 100%; max-width: 34rem; height: auto; justify-self: center; }
+.gridlines, .marks { fill: none; vector-effect: non-scaling-stroke; }
+.gridlines { stroke: var(--grid); stroke-width: 1; }
+.marks { stroke: var(--ink); stroke-width: 2; }
+.red { fill: var(--red); }
+.blue { fill: var(--blue); }
+.yellow { fill: var(--yellow); }
+footer { border-block-start: .125rem solid currentColor; padding-block-start: .5rem; }
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  padding-inline: .25rem;
+  color: var(--ink);
+  text-underline-offset: .2em;
+  font-weight: 750;
+}
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible { outline: .1875rem solid var(--focus); outline-offset: .1875rem; }
+@media (max-width: 45rem) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  h1 { font-size: clamp(2rem, 10vw, 4.4rem); }
+  .composition { max-width: 24rem; }
+}
+@media (forced-colors: active) {
+  a:focus-visible { outline-color: Highlight; }
+  .composition * { fill: none; stroke: CanvasText; }
+}
