@@ -68,7 +68,12 @@
       margin: 0;
       color: var(--secondary);
     }
-    footer { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; }
+    footer { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; align-items: center; }
+    footer .signature { grid-column: 1 / span 2; }
+    .experiments { grid-column: 3 / -1; justify-self: end; }
+    .experiments a { display: inline-flex; min-block-size: 2.75rem; align-items: center; color: var(--ink); text-underline-offset: .2em; }
+    .experiments a:hover { text-decoration-thickness: .14em; }
+    .experiments a:focus-visible { outline: .1875rem solid currentColor; outline-offset: .2rem; }
     .signature { grid-column: 1 / -1; color: var(--secondary); }
     @media (max-width: 42rem) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -76,6 +81,8 @@
       .issue { grid-column: 4 / -1; }
       .accent { grid-column: 1 / span 1; }
       .note { grid-column: 1 / -1; }
+      footer .signature, .experiments { grid-column: 1 / -1; }
+      .experiments { justify-self: start; }
     }
     @media (forced-colors: active) {
       .accent { background: none; border-block-start: .45rem solid CanvasText; }
@@ -95,6 +102,9 @@
     </main>
     <footer class="grid">
       <p class="signature">hirosi2011</p>
+      <nav class="experiments" aria-label="デザイン実験">
+        <a href="./bauhaus/">バウハウス版を見る&nbsp;<span aria-hidden="true">→</span></a>
+      </nav>
     </footer>
   </div>
 </body>
